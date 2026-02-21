@@ -16,8 +16,10 @@ final authStateProvider = StreamProvider<AppUserModel?>((ref) {
 
   return auth.authStateChanges().asyncMap((user) async {
     if (user == null) return null;
-    final doc =
-        await firestore.collection('users').doc(user.uid).get() as DocumentSnapshot<Map<String, dynamic>>;
+    final doc = await firestore
+        .collection('users')
+        .doc(user.uid)
+        .get() as DocumentSnapshot<Map<String, dynamic>>;
     if (!doc.exists) return null;
     return AppUserModel.fromFirestore(doc);
   });

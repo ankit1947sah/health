@@ -35,7 +35,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     try {
       final auth = ref.read(firebaseAuthProvider);
       final firestore = ref.read(firestoreProvider);
-
       final cred = await auth.signInWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
@@ -117,6 +116,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             const SizedBox(height: 12),
             const Text(
               'For now this slice uses email/password login.\nYou can extend with OTP + roles.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Note: Firebase configuration required for authentication.',
+              style: TextStyle(fontSize: 12, color: Colors.grey),
               textAlign: TextAlign.center,
             ),
           ],
