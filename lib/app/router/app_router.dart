@@ -14,12 +14,9 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/login',
     debugLogDiagnostics: true,
-    refreshListenable: GoRouterRefreshStream(
-      ref.watch(authStateProvider.stream),
-    ),
     redirect: (context, state) {
-      final user = authState.valueOrNull;
-      final loggingIn = state.subloc == '/login';
+      final user = authState.hasValue ? authState.value : null;
+      final loggingIn = state.matchedLocation == '/login';
 
       if (user == null) {
         return loggingIn ? null : '/login';
@@ -53,18 +50,3 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
-
-class GoRouterRefreshStream extends ChangeNotifier {
-  GoRouterRefreshStream(Stream<dynamic> stream) {
-    _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
-  }
-
-  late final StreamSubscription<dynamic> _subscription;
-
-  @override
-  void dispose() {
-    _subscription.cancel();
-    super.dispose();
-  }
-}
-
